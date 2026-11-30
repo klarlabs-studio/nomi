@@ -41,7 +41,7 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Create or update draft release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           draft: true
           name: ${{ github.ref_name }}
@@ -75,7 +75,7 @@ jobs:
           fetch-depth: 0   # `git describe` in Makefile needs full history
 
       - name: Setup Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.26.x'
 
@@ -380,7 +380,7 @@ jobs:
           cp app/src-tauri/target/release/bundle/nsis/*.exe.sig dist/ 2>/dev/null || true
 
       - name: Attach artifacts to draft release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           draft: true
           tag_name: ${{ github.ref_name }}
@@ -424,7 +424,7 @@ jobs:
             > SHA256SUMS
 
       - name: Attach SHA256SUMS to release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           draft: true
           tag_name: ${{ github.ref_name }}
